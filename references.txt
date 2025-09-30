@@ -1,0 +1,96 @@
+Minhas referências e tomadas de decisões durante o desenvolvimento do projeto:
+
+Revisão de React Native
+
+- Assisti a um vídeo introdutório para relembrar as diferenças entre React Native e React.js:
+   https://www.youtube.com/watch?v=20WH5xB54Hc
+
+- Busquei um projeto antigo feito na empresa júnior para consulta de códigos que já fiz
+
+Estrutura do Projeto
+
+- Pesquisei boas práticas de organização de pastas e componentes em projetos React Native:
+   https://dev.to/paulocappa/how-to-organize-your-components-in-react-native-folder-structure-and-project-organization-1hke  
+   https://www.tricentis.com/learn/react-native-project-structure
+
+- Criei a pasta 'screens' com 'PokemonList' e 'PokemonDetails', pensando em um futuro de escalabilidade no
+  qual poderia haver telas para berries, TMs, ou ginásios por exemplo.
+
+Mudança de linguagem e escolha de biblioteca
+
+- Inicialmente considerei usar o TypeScript, mas optei por JavaScript devido as bibliotecas e compatibilidade
+  com snack, preferi não perder muito tempo tentando resolver devido prazo do desafio.
+
+- Analisei o package.json para validar possiveis bibliotecas úteis para o desenvolimento, me deparei com o
+  react-native-paper para facilitar na criação dos componentes.
+
+Navegação e Interface
+
+- Utilizei a documentação oficial atual e a compatível com o projeto para aprender como usar o
+  react-native-paper e conectar com o React Navigation:
+
+   https://callstack.github.io/react-native-paper/docs/guides/react-navigation  
+   https://callstack.github.io/react-native-paper/docs/guides/theming-with-react-navigation  
+
+   (A versão correspondente à biblioteca usada no projeto)
+   https://callstack.github.io/react-native-paper/3.0/theming.html
+
+- Documentação do React Navigation para passagem de parâmetros entre telas:
+   https://reactnavigation.org/docs/6.x/params
+
+Imagens e Fontes
+
+- Para exibir imagens, utilizei `expo-image`, por ser otimizado para projetos com Expo:
+  https://docs.expo.dev/versions/latest/sdk/image/
+
+- Fontes com Expo Google Fonts:
+  https://docs.expo.dev/develop/user-interface/fonts/#use-google-fonts  
+
+  -Utilizado para validar qual era o nome das fontes específicas que eu precisava na hora da importação
+    https://www.npmjs.com/package/@expo-google-fonts/overpass  
+    https://www.npmjs.com/package/@expo-google-fonts/open-sans
+
+Requisições e API
+
+- Geralmente eu gosto de usar o axios mas decidi por optar apenas pelo fetch devido complexidade do projeto
+  (baixa), requisições necessárias e pelo prazo do desafio:
+  https://reactnative.dev/docs/network
+
+- Documentação oficial da PokeAPI, utilizada para entender o padrão de retorno, paginação e estrutura das URLs:
+    https://pokeapi.co/docs/v2#pokemon
+
+- Pensando em como a API se comporta desenvolvi a função de fetch de forma que aceitasse URLs da API como
+  parâmetro, o que facilita a manutenção em caso de mudanças na estrutura da API interna.
+
+- Como a listagem de Pokémon não retorna imagens diretamente, gerei as URLs com base no index da listagem,
+  respeitando o padrão de numeração da PokeAPI e Pokedex oficial (1–1025).
+    https://www.pokemon.com/br/pokedex
+
+  - Encontrei um artigo que busca os dados completos de cada Pokémon após a listagem, mas não implementei ela
+    pois acredito que poderia demorar mais para o carregamento:
+    https://tesamuliawati.medium.com/pokemon-api-using-react-js-fca5101c2b37
+
+Funcionalidades específicas
+
+- Compartilhamento com `Share` do React Native:
+    https://reactnative.dev/docs/share?language=javascript
+
+  - Para o funcionamento do botão para os três ambientes (Android, IOS e Web), implementei para o
+    compartilhamento da web ser a mensagem copiada no clipboard do usuário, a melhor blblioteca para realizar
+    isso foi com a do Expo, pois a padrão do React Native dava suporte apenas ao mobile:
+     https://docs.expo.dev/versions/latest/sdk/clipboard/ 
+
+- Paginação com FlatList:
+   https://dev.to/ajmal_hasan/pagination-and-pull-to-refresh-in-flatlist-with-custom-hooks-iop
+
+- Uso de Context API para controle de temas e dados:
+   https://dev.to/ajmal_hasan/react-native-context-api-a-comprehensive-guide-3j4l
+
+Melhorias e Extensões Pessoais
+
+Após concluir os TODOs, implementei funcionalidades extras nos quais eu fiquei interessado:
+
+- Tematização por tipo de Pokémon: a cor do tema da tela muda conforme o tipo do Pokémon visualizado. A ideia
+  surgiu a partir do artigo sobre a PokeAPI com React JS (acima citado)
+
+- Paginação dinâmica: Visualizar a listagem completa dos Pokémon.
