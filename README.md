@@ -1,58 +1,119 @@
-# Pokedex - Taqtile Challenge
+<h1 align="center">Pokedex Challenge</h1>
 
-**Important** Save your project following this pattern: "Your Name - Taqtile Case"
+<h3 align="center">
+<br>
+<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokedex" height="400" align="center">
+<br>
+</h3>
 
-## About
+<p align="center">
+<a href="\#pencil2-descrição"\>Descrição</a> •
+<a href="\#rocket-tecnologias"\>Tecnologias</a> •
+<a href="\#gear-arquitetura-do-projeto"\>Arquitetura</a> •
+<a href="\#construction-como-rodar"\>Como Rodar\</a>
+</p>
 
-This project is an incomplete Pokedex App using React Native. Your task is to finish this project using data from a Rest API, create a details page to check for pokemon's stats and implement a share feature to send some pokeculture to your friends.
+## :pencil2: Descrição
 
-The main purpose of this challenge is not evaluate the candidates' knowledge of react native or front-end development but to show us how they solve a problem and how they study for it.
+Este projeto foi desenvolvido como parte de um desafio para construir uma Pokedex utilizando **React Native** e **Expo**. O objetivo principal era consumir dados de uma API (PokeAPI), exibir uma listagem de Pokémons usando `FlatList` e criar uma tela de detalhes para cada Pokémon.
 
-The candidates should think this challenge as their first task working at Taqtile, so what they delivery in this challenge is what we would expect from their work in a real project given the same constraints.
+As funcionalidades desenvolvidas incluem:
 
-## TODOs
+  * **Listagem de Pokémons:** Exibição dos 20 primeiros pokémons da API.
+  * **Detalhes do Pokémon:** Uma tela dedicada mostrando o nome, estatísticas e tipos do Pokémon.
+  * **Compartilhamento:** Um botão para compartilhar informações do Pokémon com amigos.
+  * **Melhorias Pessoais:** Implementação de tematização dinâmica por tipo de Pokémon e paginação com todos os pokémons da API.
 
-- [ ] Use a FlatList component in List.js;
-- [ ] Refactor all styles to use `styled-components`
-- [ ] Implement a navigation from the List page to the Details page using `react-navigation`;
-- [ ] Create the Pokemon Details Page using the provided [Figma](https://www.figma.com/file/m7h8wWZO3u6qCC3Edw1BGU/taqchallenge-(Copy)?node-id=0%3A1) as reference;
-- [ ] Use [PokeAPI](https://pokeapi.co/) to populate the Pokemon List Page (https://pokeapi.co/api/v2/pokemon);
-- [ ] Use  [PokeAPI](https://pokeapi.co/) to populate the Pokemon Details Page (https://pokeapi.co/api/v2/pokemon/ditto);
-- [ ] Implement a share button in the Details page to share a message with the Pokemon's stats.
+-----
 
-## General guidelines
+## :rocket: Tecnologias
 
-The candidates' solution is not required to be exactly equal to the provided Figma design. It should be only be used as an example of what atributes are desired to be found on the details page.
+### Frontend (React Native / Expo)
 
-We ask for the candidates to *do not* share their final code to their classmates or to ask for others the solution of this challenge. The candidate is more than welcome to ask us for any doubts or problems, discuss possible solutions with their colleagues and share interesting references with them.
+  - ⚛️ **React Native** — Base da aplicação mobile.
+  - 🚀 **Expo** — Ambiente de desenvolvimento e ferramentas para `expo-image`, `expo-clipboard`, `Expo Google Fonts`.
+  - 🎨 **React Native Paper** — Biblioteca de componentes UI baseados no Material Design.
+  - 🔄 **React Navigation** — Gerenciamento de navegação entre telas.
+  - 🖼️ **Expo Image** — Componente otimizado para exibição de imagens no Expo.
+  - 📋 **Expo Clipboard** — Funcionalidade de copiar para a área de transferência para compartilhamento web.
+  - ✒️ **Expo Google Fonts** — Integração fácil de fontes do Google.
 
-The candidates should send us their final solution in format of a Snack in their account.
+### Requisições e API
 
-The candidates should send us the references they used to complete the challenge in the file **references.txt**.
+  - 📡 **Fetch API** — Consumo de dados da PokeAPI.
+  - 🐉 **PokeAPI** — Fonte oficial de dados de Pokémon.
 
-## Tips
+### Contexto
 
-- To get the best image for the pokemons use the following url pattern: 
+  - 💡 **Context API** — Utilizado para controle de temas e gerenciamento de dados globais.
 
-  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/<pokemon-number>.png`
+-----
 
-  example: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png` for bulbasaur:
+## :gear: Arquitetura do Projeto
 
-  ![bulbasur](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png)
-  
+```
+desafio_pokedex/
+├── src/                  # Diretório principal do código-fonte
+│   ├── api/              # Lógica para as requisições à PokeAPI
+│   ├── components/       # Componentes reutilizáveis (e.g., Card, Button)
+│   ├── constants/        # Constantes utilizadas no projeto (e.g., cores, URLs)
+│   ├── hooks/            # Hooks customizados
+│   ├── providers/        # Provedores de contexto (e.g., ThemeProvider)
+│   ├── screens/          # Telas da aplicação
+│   └── utils/            # Funções utilitárias
+├── assets/               # Arquivos estáticos como imagens e fontes
+├── App.js                # Ponto de entrada da aplicação
+└── package.json
+```
 
-- Double-check the version of the library's documentation you are reading. The web version of Expo does not support the latest version of all libraries we are using in this challenge, therefore we set up this project using some known working ones..
+A estrutura é organizada para facilitar a escalabilidade, separando telas, componentes e lógicas em diretórios específicos.
 
+-----
 
+## :computer: Execução
 
-## About Expo
+### 📦 Pré-requisitos
 
-Open the `App.js` file to start writing some code. You can preview the changes directly on your phone or tablet by clicking the **Run** button or use the simulator by clicking **Tap to Play**. When you're done, click **Save** and share the link!
+  - [Node.js \>= 18](https://nodejs.org)
+  - [Yarn](https://yarnpkg.com/) ou [npm](https://www.npmjs.com/)
+  - [Expo Go app](https://www.google.com/search?q=https://expo.dev/client) (para testar em dispositivos móveis)
 
-When you're ready to see everything that Expo provides (or if you want to use your own editor) you can **Export** your project and use it with [expo-cli](https://docs.expo.io/versions/latest/introduction/installation.html).
+Claro, aqui está a seção atualizada com a informação sobre o acesso via Expo Snack. Adicionei um tópico `:sparkles: Acesso Rápido` para destacar essa opção.
 
-All projects created in Snack are publicly available, so you can easily share the link to this project via link, or embed it on a web page with the **Embed** button.
+-----
 
-If you're having problems, you can tweet to us [@expo](https://twitter.com/expo) or ask in our [forums](https://forums.expo.io).
+## :computer: Execução
 
-Snack is Open Source. You can find the code on the [GitHub repo](https://github.com/expo/snack-web).
+### :sparkles: Acesso Rápido (Expo Snack)
+
+A maneira mais fácil de visualizar o projeto é acessá-lo diretamente pelo Expo Snack, onde o ambiente já está configurado.
+
+**Acesse aqui:** [Guilherme Santiago - Taqtile Case](https://snack.expo.dev/@gssantiago/guilherme-santiago---taqtile-case)
+
+### :wrench: Execução Local
+
+Se preferir rodar o projeto em sua máquina local, siga os passos abaixo.
+
+#### 📦 Pré-requisitos
+
+  - [Node.js \>= 18](https://nodejs.org)
+  - [Yarn](https://yarnpkg.com/) ou [npm](https://www.npmjs.com/)
+  - [Expo Go app](https://www.google.com/search?q=https://expo.dev/client) (para testar em dispositivos móveis)
+
+#### 🔧 Passo a passo
+
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/seu-usuario/pokedex-challenge # Atualize com o link do seu repositório
+
+# 2. Entrar no diretório
+cd pokedex-challenge
+
+# 3. Instalar dependências
+yarn install # ou npm install
+
+# 4. Iniciar o projeto Expo
+yarn start # ou npm start
+```
+
+Após executar `yarn start`, um QR Code será exibido no terminal. Você pode escaneá-lo com o aplicativo **Expo Go** no seu celular para abrir a aplicação, ou escolher uma das opções para executá-la em um emulador ou no seu navegador.
